@@ -5,7 +5,7 @@ Code, raw results and paper for a college research paper by Utkarsh Srivastava a
 We ran Qwen2.5 Instruct models (1.5B, 3B, 7B) at about 4-bit, 8-bit and 16-bit precision with Ollama on a laptop with an RTX 3050 6 GB GPU, and measured speed, memory use and accuracy on 200 ARC-Easy questions.
 
 ## Contents
-- `paper/Quantization_Paper_Revised.pdf` - the paper
+- `paper/Quantization_Paper.pdf` - the paper
 - `scripts/` - the Python test script
 - `results/results_summary.csv` - summary table (13 runs)
 - `results/results_raw.json` - raw results, including every answer
