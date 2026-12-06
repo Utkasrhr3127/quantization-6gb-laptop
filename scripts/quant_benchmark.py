@@ -1,17 +1,19 @@
 """
-Quantization benchmark for a local language model, using Ollama.
+Quantization benchmark for local language models, using Ollama.
 
 Research question:
     How do 4-bit, 8-bit and 16-bit versions of the same model differ in
     speed, memory use and accuracy, on a GPU and on a CPU?
 
-Model:    Qwen2.5 1.5B Instruct (q4_K_M, q8_0, fp16) from the Ollama library
-Accuracy: multiple-choice questions from ARC-Easy (test split)
-Speed:    generation speed in tokens per second, repeated runs
+Models:   Qwen2.5 Instruct 1.5B, 3B and 7B (q4_K_M, q8_0, fp16) from the
+          Ollama library; see CONFIGS below for the exact 13 runs
+Accuracy: 200 multiple-choice questions from ARC-Easy (test split)
+Speed:    generation speed in tokens per second, 1 warm-up + 5 timed runs
 Memory:   model size reported by Ollama and GPU memory used (nvidia-smi)
 
 Uses only the Python standard library. Ollama must be running.
 Run:  python quant_benchmark.py
+Output: results_raw.json (all answers and settings) and results_summary.csv
 """
 
 import csv
@@ -405,7 +407,7 @@ def main():
               f"{str(r['size_in_vram_gb']):<9}"
               f"{r['tokens_per_s_mean']:<6}+-{r['tokens_per_s_sd']:<7}"
               f"{r['accuracy']:<10}")
-    print("\nDone. Send me results_summary.csv and results_raw.json.")
+    print("\nDone. Results written to " + SUMMARY_OUT + " and " + RAW_OUT + ".")
 
 
 if __name__ == "__main__":
