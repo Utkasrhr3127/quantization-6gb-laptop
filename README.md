@@ -1,6 +1,6 @@
 # Effect of Quantization on Qwen2.5 Models on a Laptop with a 6 GB GPU
 
-Code, raw results and paper for a college research paper by Utkarsh Shrivastava and Garv Agrawal (JECRC University, Jaipur).
+Code, raw results and paper for a college research paper by Utkarsh Shrivastava and Garv Agarwal (JECRC University, Jaipur).
 
 We ran Qwen2.5 Instruct models (1.5B, 3B, 7B) at about 4-bit, 8-bit and 16-bit precision with Ollama on a laptop with an RTX 3050 6 GB GPU, and measured speed, memory use and accuracy on 200 ARC-Easy questions.
 
